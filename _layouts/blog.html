@@ -1,0 +1,87 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.name }}</title>
+
+  <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+
+  <meta name="author" content="{{ site.name }}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
+  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+
+  <style>
+    .blog-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2.5% 4%;
+      box-sizing: border-box;
+    }
+
+    .blog-nav {
+      margin: 8px 0 24px;
+    }
+
+    .blog-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .blog-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .blog-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .blog-meta {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .blog-summary {
+      margin: 6px 0 0;
+      color: #444;
+    }
+
+    .blog-content p,
+    .blog-content li {
+      line-height: 1.6;
+    }
+
+    .blog-content h2,
+    .blog-content h3 {
+      display: block;
+      margin: 1.4em 0 0.6em;
+    }
+
+    .blog-content img {
+      max-width: 100%;
+    }
+
+    .blog-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      background: #f6f8fa;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blog-container">
+    <div class="blog-nav">
+      <a href="{{ site.baseurl }}/">Home</a>
+      {% if page.url != "/blog/" %}&nbsp;/&nbsp;<a href="{{ site.baseurl }}/blog/">Blog</a>{% endif %}
+    </div>
+    {{ content }}
+  </div>
+</body>
+
+</html>

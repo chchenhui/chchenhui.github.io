@@ -1,0 +1,22 @@
+---
+layout: blog
+title: Blog
+permalink: /blog/
+---
+<h1>Blog</h1>
+
+{% assign posts = site.blog | sort: "date" | reverse %}
+{% if posts.size > 0 %}
+<ul class="blog-list">
+  {% for post in posts %}
+  <li>
+    <h3><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h3>
+    <br>
+    <span class="blog-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
+    {% if post.summary %}<p class="blog-summary">{{ post.summary }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="blog-meta">No posts yet. Stay tuned!</p>
+{% endif %}
